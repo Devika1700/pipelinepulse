@@ -1,4 +1,5 @@
-export type RunStatus = 'queued' | 'in_progress' | 'success' | 'failure';
+export type RunStatus = 'queued' | 'in_progress' | 'success' | 'failure' |
+'cancelled';
 export type Run = {
 _id: string;
 project: string;
@@ -12,6 +13,7 @@ status: RunStatus;
 startedAt: string;
 completedAt?: string;
 durationMs?: number;
+htmlUrl?: string;
 };
 export type Pagination = {
 page: number;
