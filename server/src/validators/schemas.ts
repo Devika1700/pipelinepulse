@@ -31,3 +31,18 @@ export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
   password: z.string().min(1, "Password is required").max(72),
 });
+function isValidTimeZone(timeZone: string): boolean {
+try {
+new Intl.DateTimeFormat('en-US', { timeZone });
+return true;
+} catch {
+return false;
+}
+}
+export const statsQuerySchema = z.object({
+days: z.coerce.number().int().min(1).max(90).default(7),
+});
+export const dailyStatsQuerySchema = z.object({
+days: z.coerce.number().int().min(1).max(90).default(14),
+tz: z.string().default('UTC').refine(isValidTimeZone, 'Unknown time zone'),
+});

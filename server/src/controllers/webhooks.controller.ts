@@ -15,11 +15,18 @@ export async function receiveGithubWebhook(req: Request, res: Response) {
   if (!project || !project.webhookSecret) {
     throw new AppError(404, "Webhook endpoint not found");
   }
+  console.log('Webhook debug:', {
+  signaturePresent: !!req.get('x-hub-signature-256'),
+  isBuffer: Buffer.isBuffer(rawBody),
+  secretPresent: !!project.webhookSecret,
+  event: req.get('x-github-event'),
+});
+
   if (
     !verifySignature(
       rawBody,
       project.webhookSecret,
-      req.get("x-hubsignature-256"),
+      req.get("x-hub-signature-256"),
     )
   ) {
     throw new AppError(401, "Invalid signature");
@@ -41,6 +48,10 @@ export async function receiveGithubWebhook(req: Request, res: Response) {
     throw new AppError(400, "Body is not valid JSON");
   }
   const payload = workflowRunPayloadSchema.parse(json);
+  console.log("Repository debug:", {
+  githubRepo: payload.repository.full_name,
+  storedRepo: project.repoFullName,
+});
   if (
     payload.repository.full_name.toLowerCase() !==
     project.repoFullName.toLowerCase()

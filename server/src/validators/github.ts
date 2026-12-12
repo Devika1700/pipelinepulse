@@ -13,7 +13,6 @@ conclusion: z.string().nullable().optional(),
 created_at: z.string(),
 run_started_at: z.string().nullable().optional(),
 updated_at: z.string(),
-at: z.string(),
 html_url: z.string().optional(),
 head_commit: z.object({ message: z.string().optional()
 }).nullable().optional(),

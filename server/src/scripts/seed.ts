@@ -9,8 +9,8 @@ const MINUTE = 60 * 1000;
 const DEMO_EMAIL = "demo@pipelinepulse.dev";
 const DEMO_PASSWORD = "Demo12345!";
 const workflows = [
-  { name: "Build and test", baseMinutes: 6 },
-  { name: "Deploy staging", baseMinutes: 3 },
+  { name: "Build and test", baseMinutes: 3 },
+  { name: "Deploy staging", baseMinutes: 5 },
 ];
 const branches = [
   "main",
@@ -69,7 +69,7 @@ async function seed() {
       ? new Date(now - 90 * 1000)
       : new Date(now - (RUN_COUNT - i) * step);
     const daysAgo = (now - startedAt.getTime()) / DAY;
-    const slowFactor = daysAgo > 2 && daysAgo < 5 ? 1.5 : 1;
+    const slowFactor = daysAgo > 2 && daysAgo < 5 ? 2 : 1;
     const durationMs = Math.round(
       workflow.baseMinutes * MINUTE * slowFactor * (0.8 + Math.random() * 0.4),
     );

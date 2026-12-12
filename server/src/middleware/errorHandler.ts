@@ -7,6 +7,7 @@ res.status(404).json({ message: `Route not found: ${req.method}
 ${req.originalUrl}` });
 };
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+    console.log("ERROR DEBUG:", err);
 if (err instanceof ZodError) {
 res.status(400).json({
 message: 'Validation failed',
