@@ -1,0 +1,20 @@
+name: CI
+on:
+push:
+branches: [main]
+workflow_dispatch:
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- name: Pretend to build and test
+run: |
+echo "Building..."
+sleep $((15 + RANDOM % 30))
+- name: Randomly fail (simulates a flaky test)
+run: |
+if [ $((RANDOM % 4)) -eq 0 ]; then
+echo "Flaky failure!"
+exit 1
+fi
