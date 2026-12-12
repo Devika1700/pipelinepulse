@@ -16,3 +16,15 @@ const hours = Math.floor(minutes / 60);
 if (hours < 24) return `${hours}h ago`;
 return `${Math.floor(hours / 24)}d ago`;
 }
+export function formatPercent(rate: number | null | undefined, digits = 1):
+string {
+if (rate === null || rate === undefined) return '-';
+return `${(rate * 100).toFixed(digits)}%`;
+}
+export function shortDate(isoDate: string): string {
+const [year, month, day] = isoDate.split('-').map(Number);
+return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+month: 'short',
+day: 'numeric',
+});
+}

@@ -8,6 +8,7 @@ import { WebhookInfo } from "../features/projects/WebhookInfo";
 import { RunsTable } from "../features/runs/RunsTable";
 import type { RunStatus } from "../features/runs/types";
 import { useRuns } from "../features/runs/useRuns";
+import { StatsPanel } from '../features/stats/StatsPanel';
 const PAGE_SIZE = 10;
 const SELECT = "rounded-md border border-slate-300 bg-white px-2 py-1.5 textsm";
 const BUTTON =
@@ -90,6 +91,8 @@ export default function RunsPage() {
     );
   }
   return (
+    <div className="space-y-6">
+<StatsPanel projectId={projectId} />
     <section className="rounded-xl border border-slate-200 bg-white shadowsm">
       <div
         className="flex flex-wrap items-center justify-between gap-3
@@ -165,5 +168,6 @@ border-b border-slate-200 px-4 py-3"
       )}
       {content}
     </section>
+    </div>
   );
 }
