@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "tsx src/scripts/seed.ts",
+    "webhook:test": "tsx src/scripts/sendTestWebhook.ts"
   },
   "keywords": [],
   "author": "",

@@ -9,6 +9,7 @@ const projectSchema = new Schema(
       required: true,
       index: true,
     },
+    webhookSecret: { type: String, required: true, select: false },
   },
   { timestamps: true },
 );
